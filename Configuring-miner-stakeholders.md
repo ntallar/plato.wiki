@@ -4,7 +4,7 @@ Time in the Cardano Enterprise client is divided into slots of equal length, bei
 
 ## Configuring initial miner stakeholders
 
-The client can be configured with the addresses of the wallets that should are allowed to mine, for example for allowing addresses _edde8656c35fcb7126c61fc6e2673734425a72bf_ and _240653414e3d40764a0fc75af372bb6458f8600a_ to mine from the start, the client should be configured with:
+The client can be configured with the addresses of the wallets that should be allowed to mine, for example for allowing addresses _edde8656c35fcb7126c61fc6e2673734425a72bf_ and _240653414e3d40764a0fc75af372bb6458f8600a_ to mine from the start, the client should be configured as follows:
 
 ```
 mantis.ouroboros.slot-minerStakeHolders-mapping =
@@ -17,7 +17,7 @@ This means that from slot 1 onwards, the list of stakeholders allowed to mine wi
 
 ## Changing the allowed miners
 
-If it's desired to add or remove addresses from the allowed miners, it can be done by selecting a **future slot number** as the starting point from which only the new set addresses will be allowed to mine. For example, if from slot 20 onwards we want to remove the permission to mine to _240653414e3d40764a0fc75af372bb6458f8600a_, the configuration has to be changed to:
+If it's desired to add or remove addresses from the allowed miners, it can be done by selecting a **future slot number** as the starting point from which only the new set of addresses will be allowed to mine. For example, if from slot 20 onwards we want to remove the permission to mine to _240653414e3d40764a0fc75af372bb6458f8600a_, the configuration has to be changed as follows:
 
 ```
 mantis.ouroboros.slot-minerStakeHolders-mapping =
@@ -27,20 +27,28 @@ mantis.ouroboros.slot-minerStakeHolders-mapping =
   }
 ```
 
-As the configuration file is being changed, this requires not only **restarting the client** but **making this change on all the nodes on the network and restarting them as well**.
+Since these configuration changes are regarded as hard forks, this requires not only **restarting the client** but **making this change on all the nodes on the network and restarting them as well**.
 
-**Note**: It is important to not remove the allowed miners for old slots, only new entries can be added to `slot-minerStakeHolders-mapping`
+**Note**: It is important not to remove the allowed miners for past slots, only new entries can be added to `slot-minerStakeHolders-mapping`. Otherwise, validator nodes will not be able to successfully validate past blocks.
 
 ## Calculating a future slot number from an expected date
 
 Starting from an expected date, the slot number associated with it can be calculated by:
 
-1. Obtaining the unix timestamp associated with the expected date (which can be done with https://www.epochconverter.com/ for example)
+1. Obtaining the Unix timestamp associated with the expected date (which can be done with https://www.epochconverter.com/ for example); and
 2. Calculating the expected slot number by doing:
 ```
 expected_slot = (expected_timestamp - slot1StartingTime) / slotDuration + 1
 ```
 
 *Note:*
-* slot1StartingTime = `unixTimestamp` on the genesis block (from the file linked in `mantis.blockchain.custom-genesis-file` of in default-genesis.json file if that configuration field is `null`).
-* slotDuration = Field `mantis.ouroboros.slotDuration` from the configuration files, 15 seconds by default.
+* slot1StartingTime = Value of the `unixTimestamp` field in the genesis block (obtained from the custom file referred to in `mantis.blockchain.custom-genesis-file` or in the `default-genesis.json` file if that configuration parameter is set to `null`).
+* slotDuration = Value of the parameter `mantis.ouroboros.slotDuration` obtained from the configuration file, which is set to 5 seconds by default.
+* This calculation assumes that the slot duration has not changed since the start of the first slot.
+
+### An example
+
+Say that University XYZ wants to join the network on 2018/01/10 using a miner account with address _2eF08cE2429d83cd07801d482097a85ab0c89B6D_. Also, assume that the system starting time (i.e. the value of the`unixTimestamp` field in the genesis block) is 2017/12/01. Thus, the slot number at which University XYZ should join the network and start mining is calculated as follows:
+...
+(expected_timestamp - slot1StartingTime) / slotDuration + 1
+...
