@@ -31,6 +31,16 @@ As the configuration file is being changed, this requires not only **restarting 
 
 **Note**: It is important to not remove the allowed miners for old slots, only new entries can be added to `slot-minerStakeHolders-mapping`
 
-## Obtaining the current slot number
+## Calculating a future slot number from an expected date
 
-???
+Starting from an expected date, the slot number associated with it can be calculated by:
+
+1. Obtaining the unix timestamp associated with the expected date (which can be done with https://www.epochconverter.com/ for example)
+2. Calculating the expected slot number by doing:
+```
+expected_slot = (expected_timestamp - slot1StartingTime) / slotDuration + 1
+```
+
+*Note:*
+* slot1StartingTime = `unixTimestamp` on the genesis block (from the file linked in `mantis.blockchain.custom-genesis-file` of in default-genesis.json file if that configuration field is `null`).
+* slotDuration = Field `mantis.ouroboros.slotDuration` from the configuration files, 15 seconds by default.
