@@ -48,7 +48,8 @@ expected_slot = (expected_timestamp - slot1StartingTime) / slotDuration + 1
 
 ### An example
 
-Say that University XYZ wants to join the network on 2018/01/10 using a miner account with address _2eF08cE2429d83cd07801d482097a85ab0c89B6D_. Also, assume that the system starting time (i.e. the value of the`unixTimestamp` field in the genesis block) is 2017/12/01. Thus, the slot number at which University XYZ should join the network and start mining is calculated as follows:
-...
-(expected_timestamp - slot1StartingTime) / slotDuration + 1
-...
+Say that University XYZ wants to join the network on 2018/01/10 (Unix timestamp 1515542400) using a miner account with address 2eF08cE2429d83cd07801d482097a85ab0c89B6D. Also, assume that the system starting time (i.e. the value of the`unixTimestamp` field in the genesis block) is 2017/12/01 (Unix timestamp 1512086400) and that the slot duration is 10 seconds. Thus, the slot number at which University XYZ should join the network and start mining is calculated as follows:
+```
+(1515542400 - 1512086400) / 10 + 1
+```
+which is equal to .
