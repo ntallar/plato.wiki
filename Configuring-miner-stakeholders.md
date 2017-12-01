@@ -52,4 +52,7 @@ Say that University XYZ wants to join the network on 2018/01/10 (Unix timestamp 
 ```
 (1515542400 - 1512086400) / 10 + 1
 ```
-which is equal to .
+which is equal to 345601. Therefore, all nodes in the network should include the following entry in their corresponding `mantis.ouroboros.slot-minerStakeHolders-mapping` parameter:
+```
+     345601: ["2eF08cE2429d83cd07801d482097a85ab0c89B6D", ... here follows the list of the current mining addresses]
+```
