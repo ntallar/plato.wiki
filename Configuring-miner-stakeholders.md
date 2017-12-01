@@ -1,6 +1,6 @@
 ## Slot definition
 
-Time in the Cardano Enterprise client is divided in slots of equal length, being the beginning of the first the timestamp of the genesis block. The duration of each slot is defined in `mantis.ouroboros.slot-duration`.
+Time in the Cardano Enterprise client is divided into slots of equal length, being the beginning of the first slot the timestamp of the genesis block. The duration of each slot is defined in `mantis.ouroboros.slot-duration`.
 
 ## Configuring initial miner stakeholders
 
