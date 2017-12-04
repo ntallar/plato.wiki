@@ -60,4 +60,4 @@ As explained previously, all nodes in the network should be restarted after perf
 
 ## Unlocking miner accounts
 
-Currently, when a new account is created, it's locked by default. Whenever an existing account is unlocked, it's unlocked for a specific amount of time (or even forever), being 300 seconds the default value. However, **for mining purposes only** we would expect the account to be permanently unlocked. Using the current `personal_Account` JSON-RPC method with , thus compromising security.
+Currently, when a new account is created, it's locked by default. Whenever an existing account is unlocked, it's unlocked for a specific amount of time (or even forever), being 300 seconds the default value. However, **for mining purposes only** we would expect the account to be permanently unlocked. Using the current `personal_unlockAccount` JSON-RPC method with an unlock duration of zero would unlock the account for other purposes but mining, thus compromising security.
