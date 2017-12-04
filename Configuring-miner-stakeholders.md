@@ -43,7 +43,7 @@ expected_slot = (expected_timestamp - slot1StartingTime) / slotDuration + 1
 
 *Note:*
 * slot1StartingTime = Value of the `unixTimestamp` field in the genesis block (obtained from the custom file referred to in `mantis.blockchain.custom-genesis-file` or in the `default-genesis.json` file if that configuration parameter is set to `null`).
-* slotDuration = Value of the parameter `mantis.ouroboros.slotDuration` obtained from the configuration file, which is set to 5 seconds by default.
+* slotDuration = Value of the parameter `mantis.ouroboros.slotDuration` obtained from the configuration file, which is set to 15 seconds by default.
 * This calculation assumes that the slot duration has not changed since the start of the first slot.
 
 ### An example
