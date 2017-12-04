@@ -57,3 +57,7 @@ which is equal to 345601. Therefore, all nodes in the network (including Univers
 345601: ["2eF08cE2429d83cd07801d482097a85ab0c89B6D", ... here follows the list of the current mining addresses]
 ```
 As explained previously, all nodes in the network should be restarted after performing this configuration change.
+
+## Unlocking miner accounts
+
+TODO: Explain here
