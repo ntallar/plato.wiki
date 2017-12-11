@@ -2,7 +2,7 @@
 
 Time in the Cardano Enterprise client is divided into slots of equal length, being the beginning of the first slot the timestamp of the genesis block. The duration of each slot is defined in `mantis.ouroboros.slot-duration`.
 
-## Configuring initial miner stakeholders
+## Configuring initial CAs
 
 The client can be configured with the addresses of the wallets that should be allowed to mine, for example for allowing addresses _edde8656c35fcb7126c61fc6e2673734425a72bf_ and _240653414e3d40764a0fc75af372bb6458f8600a_ to mine from the start, the client should be configured as follows:
 
@@ -13,11 +13,11 @@ mantis.ouroboros.slot-minerStakeHolders-mapping =
   }
 ```
 
-This means that from slot 1 onwards, the list of stakeholders allowed to mine will only be the ones with the desired addresses.
+This means that from slot 1 onwards, the list of CAs allowed to mine will only be the ones with the desired addresses.
 
-## Changing the allowed miners
+## Changing the allowed CAs
 
-If it's desired to add or remove addresses from the allowed miners, it can be done by selecting a **future slot number** as the starting point from which only the new set of addresses will be allowed to mine. For example, if from slot 20 onwards we want to remove the permission to mine to _240653414e3d40764a0fc75af372bb6458f8600a_, the configuration has to be changed as follows:
+If it's desired to add or remove addresses from the allowed CAs, it can be done by selecting a **future slot number** as the starting point from which only the new set of addresses will be allowed to mine. For example, if from slot 20 onwards we want to remove the permission to mine to _240653414e3d40764a0fc75af372bb6458f8600a_, the configuration has to be changed as follows:
 
 ```
 mantis.ouroboros.slot-minerStakeHolders-mapping =
@@ -29,7 +29,7 @@ mantis.ouroboros.slot-minerStakeHolders-mapping =
 
 Since these configuration changes are regarded as hard forks, this requires not only **restarting the client** but **making this change on all the nodes on the network and restarting them as well**.
 
-**Note**: It is important not to remove the allowed miners for past slots, only new entries can be added to `slot-minerStakeHolders-mapping`. Otherwise, validator nodes will not be able to successfully validate past blocks.
+**Note**: It is important not to remove the allowed CAs for past slots, only new entries can be added to `slot-minerStakeHolders-mapping`. Otherwise, validator nodes will not be able to successfully validate past blocks.
 
 ## Calculating a future slot number from an expected date
 
@@ -54,11 +54,11 @@ Say that University XYZ wants to join the network on 2018/01/10 (Unix timestamp 
 ```
 which is equal to 345601. Therefore, all nodes in the network (including University XYZ's node) should add the following entry in their corresponding `mantis.ouroboros.slot-minerStakeHolders-mapping` parameter:
 ```
-345601: ["2eF08cE2429d83cd07801d482097a85ab0c89B6D", ... here follows the list of the current mining addresses]
+345601: ["2eF08cE2429d83cd07801d482097a85ab0c89B6D", ... here follows the list of the current CA addresses]
 ```
 As explained previously, all nodes in the network should be restarted after performing this configuration change.
 
-## Unlocking miner accounts
+## Unlocking CA accounts
 
 Currently, when a new account is created, it's locked by default. Whenever an existing account is unlocked, it's unlocked for a specific amount of time (or even forever), being 300 seconds the default value. However, **for mining purposes only** we would expect the account to be permanently unlocked. Using the current `personal_unlockAccount` JSON-RPC method with an unlock duration of zero would unlock the account for other purposes besides mining, thus compromising security. Therefore, a new JSON-RPC method is added to unlock an account only for mining purposes, whose specification is shown below:
 
