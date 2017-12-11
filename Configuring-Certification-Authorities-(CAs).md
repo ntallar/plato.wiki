@@ -79,3 +79,5 @@ params: [
 *Returns*:
 
 1. `Boolean`, an indication that the account was successfully unlocked.
+
+## Storage Requirements
